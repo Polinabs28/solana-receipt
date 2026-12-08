@@ -30,7 +30,7 @@ async function loadWallet(wallet: string): Promise<any> {
     const solBal = Number(bJson.result?.value || 0) / 1e9;
     const totalUsd = solBal * solUsd;
 
-    return { wallet, solBal, solUsd, totalUsd, rate, time: new Date().toLocaleString() };
+    return { wallet, solBal, solUsd, totalUsd, rate, time: new Date().toLocaleString("en-US", { timeZone: "Asia/Manila" }) };
   } catch (e: any) {
     return { error: e?.message || 'Error fetching data' };
   }
