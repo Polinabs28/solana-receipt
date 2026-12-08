@@ -1,5 +1,5 @@
 import React from 'react';
-import { headers } from 'next/headers';
+import { headers } from 'next/headers';import DownloadButton from './DownloadButton';
 export const dynamic = 'force-dynamic';
 async function loadWallet(wallet: string): Promise<any> {
   const cKey = process.env.COINGECKO_API_KEY?.trim() || '';
@@ -96,30 +96,37 @@ export default async function Home({
 
         {data?.error && <p className="text-red-400 text-xs text-center bg-red-950/40 p-3 rounded-lg">{data.error}</p>}
 
-        {data && !data.error && (
-          <div className="bg-white text-black p-5 rounded-xl font-mono text-xs space-y-2 border-t-8 border-emerald-500">
-            <p className="font-bold text-sm text-center">SOLANA WALLET RECEIPT</p>
-            <p className="text-center text-zinc-500 border-b border-dashed border-zinc-400 pb-2">{data.time}</p>
-            <div className="flex justify-between"><span>WALLET:</span><span>{data.wallet.slice(0, 8)}...{data.wallet.slice(-8)}</span></div>
-            <div className="flex justify-between"><span>SOL BALANCE:</span><span className="font-bold">{data.solBal.toFixed(4)} SOL</span></div>
-            <div className="flex justify-between"><span>SOL PRICE:</span><span>{fmt(data.solUsd)}</span></div>
-            <div className="flex justify-between font-bold text-sm border-t border-dashed border-zinc-400 pt-2">
-              <span>TOTAL VALUE:</span>
-              <span className="text-emerald-700">{fmt(data.totalUsd)}</span>
-            </div>
+               {data.wallet && !data.error && (
+          <>
+            <div id="receipt-card" className="bg-white text-black p-5 rounded-xl font-mono text-xs space-y-2 border-t-8 border-emerald-500 shadow-xl">
+              <p className="text-center font-bold text-sm">SOLANA WALLET RECEIPT</p>
+              <p className="text-center text-[10px] text-zinc-500 border-b border-dashed border-zinc-400 pb-2">{data.time}</p>
 
-            <div className="flex items-center gap-3 pt-3 border-t border-dashed border-zinc-400">
-              <img src={qrImg} alt="Verify Receipt QR" width={88} height={88} className="rounded shrink-0" />
-              <div className="text-left space-y-1">
-                <p className="text-[11px] font-bold text-zinc-900">SCAN TO VERIFY</p>
-                <p className="text-[10px] text-zinc-600 leading-tight">
-                  Live on-chain balance &amp; market valuation receipt.
-                </p>
-                <p className="text-[10px] font-semibold text-emerald-700">Data by CoinGecko API</p>
+              <div className="flex justify-between"><span>WALLET:</span><span>{data.wallet.slice(0, 8)}...{data.wallet.slice(-6)}</span></div>
+              <div className="flex justify-between"><span>SOL BALANCE:</span><span className="font-bold">{data.solBal.toFixed(4)} SOL</span></div>
+              <div className="flex justify-between"><span>SOL PRICE:</span><span>{fmt(data.solUsd)}</span></div>
+
+              <div className="flex justify-between font-bold text-sm border-t border-dashed border-zinc-400 pt-2">
+                <span>TOTAL VALUE:</span>
+                <span className="text-emerald-700">{fmt(data.totalUsd)}</span>
+              </div>
+
+              <div className="flex items-center gap-3 pt-3 border-t border-dashed border-zinc-400">
+                <img src={qrImg} alt="Verify Receipt QR" width={88} height={88} className="rounded shrink-0" />
+                <div className="text-left space-y-1">
+                  <p className="text-[11px] font-bold text-zinc-900">SCAN TO VERIFY</p>
+                  <p className="text-[10px] text-zinc-600 leading-tight">
+                    Live on-chain balance &amp; market valuation receipt.
+                  </p>
+                  <p className="text-[10px] font-semibold text-emerald-700">Data by CoinGecko API</p>
+                </div>
               </div>
             </div>
-          </div>
+            <DownloadButton wallet={data.wallet} />
+          </>
         )}
+
+
 
         <p className="text-center text-[11px] text-zinc-500">Data by CoinGecko API</p>
       </div>
