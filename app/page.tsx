@@ -96,7 +96,7 @@ export default async function Home({
 
         {data?.error && <p className="text-red-400 text-xs text-center bg-red-950/40 p-3 rounded-lg">{data.error}</p>}
 
-               {data.wallet && !data.error && (
+               {data?.wallet && !data.error && (
           <>
             <div id="receipt-card" className="bg-white text-black p-5 rounded-xl font-mono text-xs space-y-2 border-t-8 border-emerald-500 shadow-xl">
               <p className="text-center font-bold text-sm">SOLANA WALLET RECEIPT</p>
